@@ -6,5 +6,4 @@ variable "my_local_ip" {
 variable "instance_type" {
   description = "The EC2 instance size"
   type        = string
-  default     = "t3.medium"
 }

@@ -12,7 +12,7 @@ resource "aws_eks_cluster" "main" {
     public_access_cidrs = [
       "${var.my_local_ip}/32"
     ]
-  }
+  }a
 
   upgrade_policy {
     support_type = "EXTENDED"

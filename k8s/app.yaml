@@ -1,31 +1,6 @@
-
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: app-endpoints-config
-  namespace: default
-data:
-  BACKEND_SVC_URL: "http://backend-svc:8080"
-  BACKEND_SVC_NAME: "backend-svc"
-
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: backend-svc
-  namespace: default
-  labels:
-    app: backend-app
-spec:
-  type: ClusterIP
-  selector:
-    app: backend-app
-  ports:
-    - name: http
-      port: 8080
-      targetPort: 8080
-
----
+##########################################
+# backend deployment
+##########################################
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -81,25 +56,28 @@ spec:
               mountPath: /app/config
 
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
-  name: frontend-svc
+  name: backend-svc
   namespace: default
   labels:
-    app: frontend-app
+    app: backend-app
 spec:
   type: ClusterIP
-
   selector:
-    app: frontend-app
-
+    app: backend-app
   ports:
     - name: http
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 
 ---
+
+##########################################
+# frontend service
+##########################################
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -158,3 +136,36 @@ spec:
               EOF
 
               nginx -g "daemon off;"
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-svc
+  namespace: default
+  labels:
+    app: frontend-app
+spec:
+  type: ClusterIP
+
+  selector:
+    app: frontend-app
+
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-endpoints-config
+  namespace: default
+data:
+  BACKEND_SVC_URL: "http://backend-svc:8080"
+  BACKEND_SVC_NAME: "backend-svc"
+
+---
