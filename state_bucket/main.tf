@@ -5,6 +5,10 @@ resource "aws_s3_bucket" "state_bucket" {
     Name        = "terraform-state-vrahul-mumbai"
     Environment = "shared"
   }
+
+#  lifecycle {
+#    prevent_destroy = true
+#  }
 }
 
 # ---------------------------------------------------------
