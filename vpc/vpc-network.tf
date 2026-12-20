@@ -37,8 +37,6 @@ locals {
   region      = "us-east-1"
   zone1       = "us-east-1a"
   zone2       = "us-east-1b"
-  eks_name    = "project"
-  eks_version = "1.36"
 }
 
 # vpc definition
@@ -95,7 +93,7 @@ resource "aws_subnet" "private_zone1" {
   tags = {
     Name                                                   = "${local.env}-private-${local.zone1}"
     "kubernetes.io/role/internal-elb"                      = "1"
-    "kubernetes.io/cluster/${local.env}-${local.eks_name}" = "owned"
+    "kubernetes.io/cluster/${local.env}"                   = "owned"
   }
 }
 
@@ -107,7 +105,7 @@ resource "aws_subnet" "private_zone2" {
   tags = {
     Name                                                   = "${local.env}-private-${local.zone2}"
     "kubernetes.io/role/internal-elb"                      = "1"
-    "kubernetes.io/cluster/${local.env}-${local.eks_name}" = "owned"
+    "kubernetes.io/cluster/${local.env}"                   = "owned"
   }
 }
 
@@ -120,7 +118,7 @@ resource "aws_subnet" "public_zone1" {
   tags = {
     Name                                                   = "${local.env}-public-${local.zone1}"
     "kubernetes.io/role/elb"                               = "1"
-    "kubernetes.io/cluster/${local.env}-${local.eks_name}" = "owned"
+    "kubernetes.io/cluster/${local.env}"                   = "owned"
   }
 }
 
@@ -132,7 +130,7 @@ resource "aws_subnet" "public_zone2" {
   tags = {
     Name                                                   = "${local.env}-public-${local.zone2}"
     "kubernetes.io/role/elb"                               = "1"
-    "kubernetes.io/cluster/${local.env}-${local.eks_name}" = "owned"
+    "kubernetes.io/cluster/${local.env}"                   = "owned"
   }
 }
 
