@@ -19,15 +19,13 @@ terraform {
     }
   }
 
-  # currently not in use
-  #backend "s3" {
-  #  bucket       = "terraform-state-vrahul-mumbai"
-  #  key          = "vpc/dev/terraform.tfstate"
-  #  region       = "us-east-1"
-  #  encrypt      = true
-  #  use_lockfile = true
-  #}
-
+  backend "s3" {
+    bucket       = "terraform-state-vrahul-mumbai"
+    key          = "vpc/dev/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
 }
 
 # local variables
